@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Note</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #f4f7f6; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .edit-container { background: white; padding: 40px; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); text-align: center; }
+        input { padding: 12px; width: 300px; border: 1px solid #ddd; border-radius: 6px; margin-bottom: 20px; font-size: 1em; }
+        .save-btn { padding: 12px 25px; background: #28a745; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; }
+        .cancel-link { display: block; margin-top: 15px; color: #666; text-decoration: none; font-size: 0.9em; }
+    </style>
+</head>
+<body>
+    <div class="edit-container">
+        <h2>Update Note</h2>
+        <form method="POST">
+            <input type="text" name="content" value="{{ note[1] }}" required autofocus>
+            <br>
+            <button type="submit" class="save-btn">Save Changes</button>
+            <a href="/" class="cancel-link">Cancel and go back</a>
+        </form>
+    </div>
+</body>
+</html>

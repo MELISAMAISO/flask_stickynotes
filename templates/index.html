@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Notes App</title>
+    <style>
+        /* 1. The Canvas: Clean background and font */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 50px;
+        }
+
+        /* 2. The Header */
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+        }
+
+        /* 3. The Form: Making the "Add" bar look professional */
+        form {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 40px;
+        }
+
+        input[type="text"] {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            width: 250px;
+            outline: none;
+        }
+
+        button {
+            padding: 10px 20px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #218838;
+        }
+
+        /* 4. The Notes Grid: Turning bullets into Cards */
+        ul {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+            width: 80%;
+            padding: 0;
+        }
+
+        li {
+            background: #fff68f;
+            /* Classic Post-it Yellow */
+            padding: 20px;
+            border-radius: 2px;
+            box-shadow: 5px 5px 7px rgba(33, 33, 33, .3);
+            transform: rotate(-2deg);
+            /* Adds that "stuck on" vibe */
+            transition: 0.2s;
+            min-height: 100px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        li:nth-child(even) {
+            transform: rotate(2deg);
+        }
+
+        li:hover {
+            transform: scale(1.1);
+            z-index: 10;
+            box-shadow: 10px 10px 15px rgba(0, 0, 0, 0.3);
+
+        }
+
+        .btn-edit {
+            color: #28a745;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.85em;
+        }
+
+        .btn-delete {
+            color: #dc3545;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.85em;
+        }
+    </style>
+
+
+</head>
+
+<body>
+    <h1>
+        My Notey Notes
+    </h1>
+    <form action="/add" method="post" autocomplete="off">
+        <input type="text" name="content" placeholder="write a note" required>
+        <button type="submit">Add Note</button>
+    </form>
+    <ul>
+        {%for note in notes%}
+        <li>
+            <p>{{note[1]}}</p>
+            <div style="display: flex; justify-content: space-between; border-top: 1px solid rgba(0,0,0,0.1); pt: 5px;">
+                <a href="/edit/{{ note[0] }}" class="btn-edit">EDIT</a>
+                <a href="/delete/{{ note[0] }}" class="btn-delete"
+                    onclick="return confirm('Delete this note?')">REMOVE</a>
+            </div>
+
+        </li>
+        {%endfor%}
+    </ul>
+</body>
+
+</html>
